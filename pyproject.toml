@@ -1,17 +1,32 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "finqa"
-version = "0.1.0"
-description = "Comparative Financial QA System: RAG vs Fine-Tuning"
+version = "1.0.0"
+description = "Ask questions of a bank's annual reports and get cited answers, with a retrieval benchmark"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+license = { text = "Apache-2.0" }
+dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[project.optional-dependencies]
+neural = ["sentence-transformers>=3"]
+app = ["streamlit>=1.36"]
+llm = ["openai>=1.40"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+finqa = "finqa.cli:main"
+
+[tool.setuptools]
+packages = ["finqa"]
+
+[tool.ruff]
+line-length = 130
+lint.select = ["E", "F", "I", "UP", "B"]
+lint.ignore = ["E501"]
 
 [tool.pytest.ini_options]
-addopts = "-q"
+testpaths = ["tests"]

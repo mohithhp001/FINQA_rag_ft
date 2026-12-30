@@ -1,0 +1,204 @@
+{
+ "answerable": [
+  {
+   "question": "What were HDFC Bank's total deposits in FY2023-24?",
+   "year": 24,
+   "values": [
+    "23,79,786"
+   ],
+   "keywords": "deposits"
+  },
+  {
+   "question": "What were HDFC Bank's total deposits in FY2024-25?",
+   "year": 25,
+   "values": [
+    "27,14,71"
+   ],
+   "keywords": "deposits"
+  },
+  {
+   "question": "How much were total advances in FY2023-24?",
+   "year": 24,
+   "values": [
+    "24,84,86"
+   ],
+   "keywords": "advances"
+  },
+  {
+   "question": "How much were total advances in FY2024-25?",
+   "year": 25,
+   "values": [
+    "26,19,60"
+   ],
+   "keywords": "advances"
+  },
+  {
+   "question": "What was the net interest income in FY2023-24?",
+   "year": 24,
+   "values": [
+    "1,08,53",
+    "1,08, 532"
+   ],
+   "keywords": "net interest income|NII"
+  },
+  {
+   "question": "What was the net interest income in FY2024-25?",
+   "year": 25,
+   "values": [
+    "1,22,67"
+   ],
+   "keywords": "net interest income|NII"
+  },
+  {
+   "question": "What was the bank's profit after tax in FY2023-24?",
+   "year": 24,
+   "values": [
+    "60,812"
+   ],
+   "keywords": "profit|PAT"
+  },
+  {
+   "question": "What was the bank's profit after tax in FY2024-25?",
+   "year": 25,
+   "values": [
+    "67,347"
+   ],
+   "keywords": "profit|PAT"
+  },
+  {
+   "question": "What was the gross NPA ratio in FY2023-24?",
+   "year": 24,
+   "values": [
+    "1.24"
+   ],
+   "keywords": "gross n|GNPA"
+  },
+  {
+   "question": "What was the gross NPA ratio in FY2024-25?",
+   "year": 25,
+   "values": [
+    "1.33"
+   ],
+   "keywords": "gross n|GNPA"
+  },
+  {
+   "question": "What was the net NPA ratio in FY2023-24?",
+   "year": 24,
+   "values": [
+    "0.33"
+   ],
+   "keywords": "net n|NNPA"
+  },
+  {
+   "question": "What was the net NPA ratio in FY2024-25?",
+   "year": 25,
+   "values": [
+    "0.43"
+   ],
+   "keywords": "net n|NNPA"
+  },
+  {
+   "question": "What was the cost to income ratio in FY2023-24?",
+   "year": 24,
+   "values": [
+    "40.2"
+   ],
+   "keywords": "cost"
+  },
+  {
+   "question": "What was the cost to income ratio in FY2024-25?",
+   "year": 25,
+   "values": [
+    "40.5"
+   ],
+   "keywords": "cost"
+  },
+  {
+   "question": "What was the net interest margin in FY2023-24?",
+   "year": 24,
+   "values": [
+    "3.53"
+   ],
+   "keywords": "margin|NIM"
+  },
+  {
+   "question": "What was the net interest margin in FY2024-25?",
+   "year": 25,
+   "values": [
+    "3.48"
+   ],
+   "keywords": "margin|NIM"
+  },
+  {
+   "question": "What was the capital adequacy ratio in FY2023-24?",
+   "year": 24,
+   "values": [
+    "18.8"
+   ],
+   "keywords": "capital adequacy|CAR"
+  },
+  {
+   "question": "What was the capital adequacy ratio in FY2024-25?",
+   "year": 25,
+   "values": [
+    "19.6"
+   ],
+   "keywords": "capital adequacy|CAR"
+  },
+  {
+   "question": "What dividend per share was proposed for FY2023-24?",
+   "year": 24,
+   "values": [
+    "19.5"
+   ],
+   "keywords": "dividend"
+  },
+  {
+   "question": "What dividend per share was proposed for FY2024-25?",
+   "year": 25,
+   "values": [
+    "22.0"
+   ],
+   "keywords": "dividend"
+  },
+  {
+   "question": "What was the return on equity in FY2023-24?",
+   "year": 24,
+   "values": [
+    "16.1"
+   ],
+   "keywords": "return on equity|ROE"
+  },
+  {
+   "question": "What was the return on equity in FY2024-25?",
+   "year": 25,
+   "values": [
+    "14.6"
+   ],
+   "keywords": "return on equity|ROE"
+  },
+  {
+   "question": "What was the CASA ratio in FY2023-24?",
+   "year": 24,
+   "values": [
+    "38.2"
+   ],
+   "keywords": "CASA"
+  },
+  {
+   "question": "How many employees did the bank have in FY2024-25?",
+   "year": 25,
+   "values": [
+    "2,14,521"
+   ],
+   "keywords": "employees"
+  }
+ ],
+ "unanswerable": [
+  "What was the net interest margin in FY2018-19?",
+  "What is the recipe for sambar?",
+  "How many satellites did ISRO launch in FY2024-25?",
+  "Who won the cricket world cup?",
+  "What was the profit after tax in FY2030-31?"
+ ]
+}

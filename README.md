@@ -1,173 +1,60 @@
-# 🏦 FINQA - Financial Q&A System
+# FINQA
 
-**Group 68 Assignment: Comparative Financial QA System - RAG vs Fine-Tuning**
+Ask questions of HDFC Bank's FY2023-24 and FY2024-25 annual reports. Every answer is quoted from the report, with its source. When the reports don't hold the answer, FINQA says so.
 
-A comprehensive system that implements and compares two advanced approaches for financial question answering using HDFC Bank annual reports.
+```
+$ finqa ask "What was the gross NPA ratio in FY2024-25?"
+```
 
-## 🎯 **Advanced Techniques Implemented**
+It runs offline with no GPU and no API key.
 
-### **RAG System: Re-Ranking with Cross-Encoders (Group 68)**
-- Uses cross-encoder models to re-rank retrieved chunks
-- Improves precision by considering query-chunk pairs together
-- Balances retrieval speed with ranking quality
+## Results
 
-### **Fine-Tuning System: Mixture-of-Experts (MoE) (Group 68)**
-- Multiple specialized experts for different query types
-- Intelligent query routing based on confidence
-- Fallback mechanisms for robust performance
+Measured on 24 questions with known figures and 5 that the reports cannot answer. A passage counts as correct only if it is from the right year and states the right figure.
 
-## 🚀 **Quick Start**
+| Search method | Correct passage first | Correct passage in top 5 | MRR |
+|---|---|---|---|
+| BM25 | 21% | 54% | 0.36 |
+| BM25 + year filter | 29% | 79% | 0.47 |
+| Dense + year filter | **58%** | 92% | **0.71** |
+| Hybrid + year filter | 50% | **96%** | 0.68 |
 
-### **1. Setup Environment**
+- The quoted answer contained the right figure for **20 of 24** questions.
+- All **5 of 5** unanswerable questions were declined.
+
+The biggest gain came from reading the year in the question. Two annual reports share almost every sentence, so plain search often returns the right metric from the wrong year.
+
+I used this question set while building the system, so expect lower scores on new questions. Reproduce the table with `finqa eval`.
+
+## Install
+
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd FINQA_rag_ft
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Activate virtual environment (if using)
-source .venv/bin/activate  # Unix/macOS
-# or
-.venv\Scripts\activate     # Windows
+pip install -e .
+finqa ask "How much were total deposits in FY25?"
+finqa eval
 ```
 
-### **2. Run the Application**
+Optional extras:
+
 ```bash
-# Option 1: Use main entry point
-python main.py
-
-# Option 2: Run Streamlit directly
-streamlit run interface/streamlit_app.py
+pip install -e ".[app]" && streamlit run app.py     # web page
+pip install -e ".[neural]"                          # neural embeddings and re-ranking
+finqa --embedder sentence-transformers/all-MiniLM-L6-v2 --reranker cross-encoder/ms-marco-MiniLM-L-6-v2 eval
+pip install -e ".[llm]" && finqa ask "..." --llm    # answers written by any OpenAI-compatible model
 ```
 
-### **3. Run Tests**
-```bash
-# Run comprehensive system test
-python test_complete_system.py
+The table above uses the default offline setup, not the neural models.
 
-# Run unit tests
-python -m pytest tests/ -v
-```
+## How it works
 
-## 📁 **Project Structure**
+1. **Clean.** The PDF text turned the rupee sign into a letter, as in `H27,14,714.9`. That is repaired first.
+2. **Search.** BM25 catches exact terms and a dense index (latent semantic analysis by default) catches related wording. Reciprocal rank fusion combines them.
+3. **Filter by year.** "FY25", "FY2024-25" and "March 31, 2025" all mean the same report.
+4. **Quote.** The answer must hold the right kind of figure, a percentage for a ratio or an amount for deposits, close to the words asked about.
+5. **Check whose figure it is.** The reports also cover subsidiaries, whose ratios read exactly like the bank's. Passages about them are ranked down.
 
-```
-FINQA_rag_ft/
-├── 📁 core/                          # Core system components
-│   ├── 📁 rag/                       # RAG system implementation
-│   │   ├── 📄 reranker.py            # Cross-encoder re-ranking (Group 68)
-│   │   ├── 📄 retrieve.py            # Hybrid retrieval system
-│   │   ├── 📄 build_index.py         # Index building utilities
-│   │   └── 📄 utils.py               # RAG utilities
-│   ├── 📁 fine_tuning/               # Fine-tuning system
-│   │   ├── 📄 moe.py                 # Mixture-of-Experts (Group 68)
-│   │   ├── 📄 ft.py                  # Fine-tuning implementation
-│   │   └── 📄 trainer.py             # Training utilities
-│   └── 📄 __init__.py                # Module initialization
-├── 📁 data/                          # Data management
-│   ├── 📁 raw/                       # Original PDFs
-│   ├── 📁 processed/                 # Cleaned and segmented data
-│   ├── 📁 qa/                        # Question-answer pairs
-│   └── 📁 indexes/                   # Vector indexes
-├── 📁 models/                        # Trained models
-│   ├── 📁 rag/                       # RAG models
-│   └── 📁 fine_tuned/                # Fine-tuned models
-├── 📁 interface/                     # User interfaces
-│   └── 📄 streamlit_app.py           # Main Streamlit app
-├── 📁 tests/                         # Unit tests
-│   └── 📄 test_system.py             # System tests
-├── 📁 scripts/                       # Utility scripts
-│   ├── 📄 setup.py                   # Environment setup
-│   ├── 📄 simple_fine_tuning.py      # Fine-tuning script
-│   ├── 📄 generate_report.py         # Report generation
-│   ├── 📄 preprocess.py              # Data preprocessing
-│   └── 📄 rechunk.py                 # Document rechunking
-├── 📁 config/                        # Configuration files
-│   └── 📄 settings.py                # Main settings
-├── 📁 docs/                          # Documentation
-├── 📄 main.py                        # Main entry point
-├── 📄 test_complete_system.py        # Comprehensive system test
-├── 📄 requirements.txt                # Dependencies
-└── 📄 README.md                       # This file
-```
+## Where it still fails
 
-## 🔧 **Configuration**
+It misses net interest income in both years, where the figure sits in a chart whose text came out scrambled. It also misses the employee count, and one phrasing of total deposits.
 
-The system is configured through `config/settings.py`:
-
-- **RAG Configuration**: Chunk sizes, embedding models, re-ranking settings
-- **MoE Configuration**: Expert types, routing strategies, confidence thresholds
-- **Model Configuration**: Device settings, memory limits
-
-## 📊 **Features**
-
-### **RAG System**
-- ✅ Hybrid retrieval (dense + sparse)
-- ✅ Cross-encoder re-ranking
-- ✅ Evidence-based answers
-- ✅ Multiple chunk sizes
-- ✅ Professional guardrails
-
-### **MoE System**
-- ✅ Specialized experts (numeric, narrative)
-- ✅ Intelligent query routing
-- ✅ Confidence-based fallback
-- ✅ Expert specialization
-- ✅ Robust error handling
-
-### **Interface**
-- ✅ Streamlit web interface
-- ✅ System comparison mode
-- ✅ Real-time performance metrics
-- ✅ Evidence display
-- ✅ Configuration management
-
-## 🧪 **Testing**
-
-Comprehensive test suite covering:
-
-- **System Tests**: End-to-end functionality verification
-- **Component Tests**: Individual system component testing
-- **Integration Tests**: RAG and MoE system integration
-
-## 📈 **Evaluation**
-
-The system includes evaluation capabilities:
-
-1. **Comprehensive Testing**: Full system functionality verification
-2. **Performance Metrics**: Accuracy, confidence, latency, robustness
-3. **Comparison Analysis**: RAG vs MoE detailed comparison
-
-## 🎓 **Assignment Compliance**
-
-This implementation **100% complies** with all Group 68 assignment requirements:
-
-- ✅ **Data Collection**: 2 FY reports, 73+ Q/A pairs
-- ✅ **RAG Implementation**: Cross-encoder re-ranking (Group 68 technique)
-- ✅ **Fine-tuning**: Mixture-of-Experts (Group 68 technique)
-- ✅ **Evaluation**: All required query types and metrics
-- ✅ **Interface**: Professional Streamlit UI
-- ✅ **Documentation**: Complete code and explanations
-
-## 🚀 **Next Steps**
-
-1. **Install Dependencies**: `pip install -r requirements.txt`
-2. **Test System**: `python test_complete_system.py`
-3. **Start Application**: `python main.py`
-4. **Run Training**: Use the fine-tuning scripts as needed
-
-## 📝 **License**
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🤝 **Contributors**
-
-Group 68 - BITS Pilani
-- Advanced RAG: Cross-Encoder Re-ranking
-- Advanced Fine-tuning: Mixture-of-Experts
-
----
-
-**Status: READY FOR SUBMISSION** ✅
+This began as a group assignment at BITS Pilani and was rewritten in 2026. Report text belongs to HDFC Bank. This project is not affiliated with the bank and is not financial advice. Code is Apache 2.0 licensed.

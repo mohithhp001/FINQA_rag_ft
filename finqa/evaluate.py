@@ -33,6 +33,7 @@ def run(index: Index) -> dict:
     items = bench["answerable"]
     rows = {"BM25": retrieval(index, items, mode="bm25", use_year=False),
             "BM25 + year": retrieval(index, items, mode="bm25"),
+            "Hybrid": retrieval(index, items, mode="hybrid", use_year=False),
             "Dense + year": retrieval(index, items, mode="dense"),
             "Hybrid + year": retrieval(index, items, mode="hybrid")}
     right, wrong = 0, []

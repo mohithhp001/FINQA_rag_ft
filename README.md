@@ -16,13 +16,14 @@ Measured on 24 questions with known figures and 5 that the reports cannot answer
 |---|---|---|---|
 | BM25 | 21% | 54% | 0.36 |
 | BM25 + year filter | 29% | 79% | 0.47 |
+| Hybrid | 29% | 92% | 0.52 |
 | Dense + year filter | **58%** | 92% | **0.71** |
 | Hybrid + year filter | 50% | **96%** | 0.68 |
 
 - The quoted answer contained the right figure for **20 of 24** questions.
 - All **5 of 5** unanswerable questions were declined.
 
-The biggest gain came from reading the year in the question. Two annual reports share almost every sentence, so plain search often returns the right metric from the wrong year.
+The two fixes do different jobs. Adding dense search gets the right passage into the top five, from 54% to 92%. Reading the year in the question gets it to first place, from 29% to 50% on top of hybrid search. About a third of the ten-word phrases in the FY2024-25 report also appear in the FY2023-24 one, so without the year a third of keyword results come from the wrong report.
 
 I used this question set while building the system, so expect lower scores on new questions. Reproduce the table with `finqa eval`.
 
